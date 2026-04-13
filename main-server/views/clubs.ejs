@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clubs - Soccer Bear</title>
+    <link rel="icon" type="image/logo.png" href="/images/favicon.ico">
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Tables library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.0.2/css/dataTables.bootstrap5.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.2/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.0.2/js/dataTables.bootstrap5.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel='stylesheet' href="/stylesheets/style.css">
+    <link rel='stylesheet' href="/stylesheets/players.css">
+</head>
+
+<body>
+<div id="navbar">
+    <% include navbar %>
+</div>
+
+<div class="container py-5">
+    <h2 class="text-center mb-4">🏟️ CLUBS</h2>
+
+    <div class="container">
+        <h3 class="mb-4">🔥 Current transfer record:</h3>
+        <div class="row" id="highestValuedClubsContainer">
+
+        </div>
+    </div>
+
+    <!--Container to show error messages-->
+    <div class="container" id="errMessageContainer"></div>
+
+    <br>
+    <h3>🔎 Find Clubs</h3>
+    <br>
+    <div class="row mb-3">
+        <!-- Barra di ricerca -->
+
+
+        <!-- Selettori -->
+        <div class="col-md-3">
+            <select class="form-select" id="nationalitySelect">
+                <option value=""></option>
+                <!-- Le opzioni saranno generate dinamicamente qui -->
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select class="form-select" id="leagueSelect">
+                <option value=""></option>
+                <!--  Le opzioni saranno generate dinamicamente qui &ndash;&gt;-->
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <button type="button" id="reset" class="btn btn-outline-primary" >
+                reset
+            </button>
+        </div>
+
+        <div class="col-md-2"></div>
+
+        <div class="col-md-3">
+            <div class="d-flex w-100">
+                <input type="text" class="form-control flex-grow-1" id="searchInput" placeholder="search club...">
+                <button class="btn btn-outline-secondary" type="button" id="clearButton"><i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <div class="row" id="clubsContainer">
+        <!-- Le card dei club saranno generate dinamicamente qui -->
+    </div>
+</div>
+
+
+
+<div id="footer">
+    <% include footer %>
+</div>
+
+<script type="module" src="/javascripts/filters_script.js"></script>
+</body>
+</html>

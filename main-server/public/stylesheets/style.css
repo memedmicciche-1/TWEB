@@ -1,0 +1,167 @@
+*{
+  font-family: "Lexend", sans-serif;
+}
+
+
+#clubsList {
+  list-style-type: none;
+  padding: 0;
+}
+
+#clubsList li {
+  margin: 10px;
+  padding: 5px;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+}
+
+.bg-custom {
+  background-color: #002037;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.6);
+}
+
+.navbar-nav .nav-link.text-custom{
+  display: flex;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #f0f0f0;
+}
+.navbar-nav .nav-link.text-custom:hover {
+  color: #91CCD9;
+  font-size: 15px;
+  transition: 0.5s;
+}
+.navbar-toggler-icon {
+  background-image: url('data:image/svg+xml;charset=utf8,%3Csvg viewBox=\'0 0 30 30\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath stroke=\'white\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-miterlimit=\'10\' d=\'M4 7h22M4 15h22M4 23h22\'/%3E%3C/svg%3E') !important;
+}
+.icon-white{
+  color:white;
+}
+.scale-img{
+  width: 60%;
+}
+
+
+/*Match Table width*/
+#match-table{
+  max-width: 100%;
+  margin: 0;
+}
+
+#match-table th {
+  width: 20%; /*Set the width for all columns */
+}
+
+#match-table th:nth-child(1),
+#match-table td:nth-child(1) {
+  text-align: center;
+  width: 10%; /* 1 column */
+}
+
+#match-table th:nth-child(2),
+#match-table td:nth-child(2) {
+  text-align: center;
+  width: 15%; /* 2 column */
+}
+
+#match-table th:nth-child(3),
+#match-table td:nth-child(3) {
+  text-align: center;
+  width: 6%; /* 3 column */
+}
+
+#match-table th:nth-child(4),
+#match-table td:nth-child(4) {
+  text-align: center;
+  width: 20%; /* 4 column */
+}
+
+#match-table th:nth-child(5),
+#match-table td:nth-child(5) {
+  text-align: center;
+  width: 6%; /* 5 column */
+}
+
+#match-table th:nth-child(6),
+#match-table td:nth-child(6) {
+  text-align: center;
+  width: 20%; /* 6 column */
+}
+
+#match-table th:nth-child(7),
+#match-table td:nth-child(7) {
+  text-align: center;
+  width: 6%; /* 7 column */
+}
+#match-table th:nth-child(8),
+#match-table td:nth-child(8) {
+  text-align: center;
+  width: 10%; /* 8 column */
+}
+
+/*footer*/
+footer{
+  background-color: #002037;
+}
+.footerContainer{
+  width: 100%;
+  padding: 40px 30px 20px;
+}
+.socialIcons{
+  display: flex;
+  justify-content: center;
+}
+.socialIcons a{
+  text-decoration: none;
+  padding:  10px;
+  background-color: white;
+  margin: 10px;
+  border-radius: 50%;
+}
+.socialIcons a i{
+  font-size: 1.5em;
+  color: #002037;
+}
+/* Hover affect on social media icon */
+.socialIcons a:hover{
+  background-color: #002037;
+  transition: 0.5s;
+}
+.socialIcons a:hover i{
+  color: white;
+  transition: 0.5s;
+}
+
+.footerNav ul{
+  display: flex;
+  justify-content: center;
+  list-style-type: none;
+}
+.footerNav ul li a{
+  color:white;
+  margin: 10px;
+  text-decoration: none;
+  font-size: 18px;
+  opacity: 1;
+  transition: 0.5s;
+}
+.footerNav ul li a:hover{
+  font-size: 20px;
+  color: #91CCD9;
+}
+.footerBottom{
+  background-color: #002037;
+  padding: 10px;
+  text-align: center;
+}
+.footerBottom p{
+  color: white;
+}
+body {
+  padding-top: 100px; /* Altezza della navbar + un po' di margine extra */
+}
+
+ .offcanvas-light-bg {
+   background-color: rgba(255, 255, 255, 0.9); /* colore bianco con trasparenza */
+ }
+

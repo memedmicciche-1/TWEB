@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soccer Bear</title>
+    <link rel="icon" type="image/logo.png" href="./images/favicon.ico">
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link rel='stylesheet' href='/stylesheets/Club.css' />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+
+    <!-- LIBRERIA CHART -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.2.0"></script>
+
+</head>
+
+
+<div id="navbar">
+    <% include navbar %>
+</div>
+<style>
+    .progress {
+        width: 50%;
+        background-color: #f3f3f3;
+        border-radius: 13px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 20px;
+        background-color: #4caf50;
+        text-align: center;
+        line-height: 20px;
+        color: white;
+    }
+    .banner {
+        width: 100%;
+        color: #0066cc;
+
+        padding: 30px 0;
+
+    }
+    .banner .text {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: center;
+    }
+    .banner .logo {
+        display: inline-block;
+        vertical-align: middle;
+        width: 120px;
+        height: 120px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        margin-right: 75px;
+        margin-left: 25px;
+    }
+    div.progress-bar {
+        height: 100%;
+        background-color: #4caf50;
+        transition: width 0.3s ease;
+    }
+    #playerSwiper {
+        width: 80%;
+        margin: auto;
+    }
+    .player-card .card {
+        background-color: #002037;
+        border: 3px solid #002037;
+        color: white;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.6);
+        width: 180px;
+        margin: 5px;
+    }
+    .player-card .team-name {
+        font-size: 14px;
+        margin-top: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+    }
+    .swiper-wrapper {
+        display: flex;
+        align-items: center;
+    }
+    .player-card .team-name {
+        font-size: 14px;
+        margin-top: 5px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px; /
+    }
+
+
+
+    #playerSwiper {
+        width: 80%;
+        margin: auto;
+        position: relative;
+    }
+
+
+    .swiper-slide.player {
+        display: flex;
+        justify-content: center;
+    }
+    .loadMoreButton {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .loadMoreButton:hover {
+        background-color: #0056b3;
+    }
+    .section-title {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .section-title h2 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    .match-card {
+        border-radius: 15px;
+        text-align: center;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+    }
+    .match-card:hover {
+        transform: scale(1.05);
+    }
+    .team-logo {
+        width: 30px;
+    }
+    .team-name {
+        font-size: 14px;
+        margin-top: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+    }
+    .score {
+        font-size: 24px;
+        font-weight: bold;
+    }
+    @media (max-width: 576px) {
+        .score {
+            font-size: 20px;
+        }
+        .team-logo {
+            width: 25px;
+        }
+        .team-name {
+            font-size: 12px;
+            max-width: 80px;
+        }
+    }
+    #matchSwiper {
+        width: 80%;
+        margin: auto;
+        position: relative;
+    }
+    .swiper-slide.match {
+
+        justify-content: center;
+    }
+    /* Stili per le freccette di navigazione */
+    .swiper-button-prev,
+    .swiper-button-next {
+        position: absolute;
+        font-size: 50%;
+        top: 50%;
+        width: 33px;
+        height: 33px;
+        margin-top: -20px;
+        z-index: 10;
+        background-color: rgb(0, 86, 179);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s ease;
+    }
+
+
+
+    .swiper-button-prev:after,
+    .swiper-button-next:after {
+        content: '';
+        display: block;
+        width: 0;
+        height: 0;
+        border-style: solid;
+    }
+
+    .swiper-button-prev {
+        left: 10px;
+    }
+
+    .swiper-button-next {
+        right: 10px;
+    }
+
+    .swiper-button-prev:after {
+        border-width: 7px 7px 7px 0;
+        border-color: transparent white transparent transparent;
+    }
+
+    .swiper-button-next:after {
+        border-width: 7px 0 7px 7px;
+        border-color: transparent transparent transparent white;
+    }
+
+    /* Stili per freccette su dispositivi mobili */
+    @media (max-width: 768px) {
+        .swiper-button-prev,
+        .swiper-button-next {
+            width: 30px;
+            height: 30px;
+        }
+
+        .swiper-button-prev:after,
+        .swiper-button-next:after {
+            border-width: 8px 8px 8px 0;
+        }
+
+        .swiper-button-next:after {
+            border-width: 8px 0 8px 8px;
+        }
+    }
+
+</style>
+<body>
+
+<div class=" container container-fluid ">
+    <div class="banner">
+        <div class="logo"></div>
+        <div class="text">
+            <h1><%= apiResponse.name %></h1>
+        </div>
+    </div>
+    <div class="card border-0">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <h3 class="card-title mb-3">📊 Club Information</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table striped-bg table-responsive">
+                                <tbody>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>📋 Squad Size:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.squad_size %></strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>📅 Average Age:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.average_age %></strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>🌍 Number of Foreigners:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.foreigners_number %></strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>📊 Percentage of Foreigners:</label></td>
+                                    <td class="border-0">
+                                        <strong><%= apiResponse.foreigners_percentage %>%</strong>
+                                        <div class="progress mt-2 w-100">
+                                            <div class="progress-bar" style="width:<%= apiResponse.foreigners_percentage %>%;"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>🌐 National Team Players:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.national_team_players %></strong></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table striped-bg table-responsive">
+                                <tbody>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>🏟️ Stadium Name:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.stadium_name %></strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>🏟️ Seats:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.stadium_seats %></strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>💶 Net Transfer Record:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.net_transfer_record %> million</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="mb-3 border-0"><label>📆 Last Season:</label></td>
+                                    <td class="border-0"><strong><%= apiResponse.last_season %></strong></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h2>🏃 Players:</h2>
+    <div class="row" id="playesContainer">
+        <!-- Le card dei club saranno generate dinamicamente qui -->
+    </div>
+    <br>
+    <h2>⚽ Last match</h2>
+
+    <div class="swiper mySwiper">
+        <br>
+        <div class="swiper-wrapper" id="MatchContainer">
+            <!-- Match cards will be appended here -->
+        </div>
+
+        <!-- Add navigation buttons -->
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+
+        <br>
+    </div>
+    <br>
+    <h3>🥅 Yearly Goals Ratio: Scored vs Conceded</h3>
+    <!--               CHART    -->
+    <div class="container mt-4 mb-3" style="display: grid; place-items: center;">
+        <canvas id="clubChart"></canvas>
+    </div>
+    <br>
+    <h2>🏆 Games</h2>
+    <div class="row" id="GameContainer">
+        <!-- Le card dei giochi saranno generate dinamicamente qui -->
+    </div>
+    <button class="loadMoreButton" id="loadMoreGamesButton">Load More Games</button>
+
+
+</div>
+
+
+
+</body>
+
+<div id="footer">
+    <% include footer %>
+</div>
+<script>
+    const value = '<%= apiResponse.club_id %>';
+    const clubChartData = <%- JSON.stringify(clubChartData) %>;
+    const clubChartConceded = <%- JSON.stringify(clubChartConceded) %>;
+</script>
+<script type="module" src="/javascripts/club_script.js"></script>
+</html>

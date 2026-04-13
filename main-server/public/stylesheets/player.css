@@ -1,0 +1,78 @@
+.striped-bg {
+    --bs-table-bg: transparent; /* Overrides within this scope only */
+    /*--bs-card-border-radius: 0;*/
+    /*--bs-border-radius: 0;*/
+}
+
+.table.striped-bg > tbody > tr:nth-child(odd) {
+    background-color: rgb(234, 246, 255) !important;
+    border-radius: 50px !important;
+    /*overflow: hidden;*/
+}
+
+.img-shadow {
+    /*-webkit-filter: drop-shadow(0px 16px 10px rgb(255, 0, 0));*/
+    /*-moz-filter: drop-shadow(0px 16px 10px rgb(0, 148, 255));*/
+    /*!*-ms-filter: drop-shadow(0px 16px 10px rgba(0,0,225,0.6)); *!*/
+    /*-o-filter: drop-shadow(0px 16px 10px rgb(234, 246, 255));*/
+    filter: drop-shadow(0px 6px 12px rgba(5, 32, 56, 0.48));
+}
+
+.club-logo {
+    scale: 75%;
+    align-content: center;
+    filter: drop-shadow(6px 6px 6px rgba(5, 32, 56, 0.3));
+}
+
+.appearance-card {
+    /*background-color: rgba(235, 246, 255, 0.12);*/
+    /*border-radius: 8px;*/
+    /*box-shadow: 0 8px 4px rgba(0, 0, 0, 0.24);*/
+    transition: box-shadow 0.5s ease;
+}
+
+#AppearanceContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.loadMoreButton {
+    width: 100px; /* Adjust width as needed */
+    height: 35px;
+    display: block;
+    margin: 20px auto;
+    padding: 10px 10px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.loadMoreButton:hover {
+    background-color: #0056b3;
+}
+
+.center-txt {
+    text-align: center;
+}
+
+.bg-color {
+    background-color: rgba(234, 246, 255, 0.53) !important;
+}
+
+.club-img {
+    width: 50%;
+    scale: 50%;
+    padding: 2px;
+}
+
+.club-name {
+    font-weight: bold;
+    text-align: center;
+    color: rgba(4, 30, 53, 0.76);
+    font-size: large;
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Match Details</title>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/logo.png" href="/images/favicon.ico">
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link rel='stylesheet' href='/stylesheets/game.css' />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+
+<div id="navbar">
+    <% include navbar %>
+</div>
+<body>
+
+<div class="container mt-4 ">
+    <div class="match-header text-center mb-4">
+        <div class="competition-name" id="competition-name"></div>
+        <p id="match-details"></p>
+    </div>
+    <div class="row match-container justify-content-center mb-4">
+        <div class="col-4 col-md-4 mb-3 mb-md-0 text-center">
+            <div class="team-info">
+                <div class="team-logo mb-2">
+                    <a id="home-team-link" href="#" target="_blank">
+                        <img id="home-team-logo" alt="Home Team Logo" class="img-fluid">
+                    </a>
+                </div>
+                <div class="team-details">
+                    <h2 id="home-team-name"></h2>
+                    <p id="home-team-formation"></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-4 col-md-4 mb-3 mb-md-0 text-center d-flex align-items-center justify-content-center">
+            <div class="result-container">
+                <div class="result" id="result"></div>
+                <p id="match-date"></p>
+            </div>
+        </div>
+        <div class="col-4 col-md-4 text-center">
+            <div class="team-info">
+                <div class="team-logo mb-2">
+                    <a id="away-team-link" href="#" target="_blank">
+                        <img id="away-team-logo" alt="Away Team Logo" class="img-fluid">
+                    </a>
+                </div>
+                <div class="team-details">
+                    <h2 id="away-team-name"></h2>
+                    <p id="away-team-formation"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h2 class="text-center">⚽️ Game Events</h2>
+    <div class="row" id="GameEventContainer">
+        <!-- Le card dei GameEvent saranno generate dinamicamente qui -->
+    </div>
+
+</div>
+
+
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">⚽ Game Lineup</h1>
+    <div class="row" id="lineup">
+        <div class="col-md-6 mb-4">
+            <h2 class="text-center mb-4">🏠 Home Club </h2>
+            <div class="card">
+                <div class="card-body">
+                    <h3>🧤 Goalkeepers</h3>
+                    <div id="home-goalkeepers" class="position-list"></div>
+                    <h3>🛡️ Defenders</h3>
+                    <div id="home-defenders" class="position-list"></div>
+                    <h3>⚙️ Midfielders</h3>
+                    <div id="home-midfielders" class="position-list"></div>
+                    <h3>🎯 Attackers</h3>
+                    <div id="home-attackers" class="position-list"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h2 class="text-center mb-4">🚩 Away Club</h2>
+            <div class="card">
+                <div class="card-body">
+                    <h3>🧤 Goalkeepers</h3>
+                    <div id="away-goalkeepers" class="position-list"></div>
+                    <h3>🛡️ Defenders</h3>
+                    <div id="away-defenders" class="position-list"></div>
+                    <h3>⚙️ Midfielders</h3>
+                    <div id="away-midfielders" class="position-list"></div>
+                    <h3>🎯 Attackers</h3>
+                    <div id="away-attackers" class="position-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+</body>
+<div id="footer">
+    <% include footer %>
+</div>
+
+<script>
+    const match = '<%= value %>';
+    function fetchGameData() {
+        const url = `http://localhost:3001/games/games/`+match;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data) {
+                    const game = data;
+                    const homeClubId = game.home_club_id;
+                    const awayClubId = game.away_club_id;
+                    const homeClubFormation = game.home_club_formation || 'Unknown';
+                    const awayClubFormation = game.away_club_formation || 'Unknown';
+                    const competitionId = game.competition_id;
+                    const homeClubLogo = `https://tmssl.akamaized.net/images/wappen/head/${game.home_club_id}.png` || '/images/united.png';
+                    const awayClubLogo = `https://tmssl.akamaized.net/images/wappen/head/${game.away_club_id}.png` || '/images/united.png';
+                    const result = `${game.home_club_goals} - ${game.away_club_goals}`;
+                    const dateString = new Date(game.date).toDateString();
+                    const stadium = game.stadium || 'Unknown';
+                    const attendance = game.attendance || 'Unknown';
+
+
+                    fetchClubDetails(homeClubId, 'home-team-name');
+                    fetchClubDetails(awayClubId, 'away-team-name');
+                    fetchCompetitionDetails(competitionId);
+                    fetchGamesEvent(game.game_id);
+
+                    loadPlayerLineup(match, homeClubId, 'home');
+                    loadPlayerLineup(match, awayClubId, 'away');
+
+                    document.getElementById('match-details').textContent = `${dateString} - ${stadium} - Attendance: ${attendance}`;
+                    document.getElementById('home-team-logo').src = homeClubLogo;
+                    document.getElementById('away-team-logo').src = awayClubLogo;
+                    document.getElementById('result').textContent = result;
+                    document.getElementById('home-team-formation').textContent = homeClubFormation;
+                    document.getElementById('away-team-formation').textContent = awayClubFormation;
+                    document.getElementById('away-team-link').href = '/club/'+awayClubId;
+                    document.getElementById('home-team-link').href = '/club/'+homeClubId;
+
+                } else {
+                    console.log('No game found');
+                }
+            })
+            .catch(error => console.error(error));
+
+    }
+
+    async function fetchClubDetails(clubId, elementId) {
+        const url = `http://localhost:8082/clubs/findNameById?id=${clubId}`;
+        try {
+            const response = await fetch(url);
+            const clubName = await response.text() || 'Club Name Not Available';
+            document.getElementById(elementId).textContent = clubName;
+        } catch (error) {
+            console.error(error);
+            document.getElementById(elementId).textContent = 'Error club name';
+        }
+    }
+
+    function fetchCompetitionDetails(competitionId) {
+        const url = `http://localhost:8082/competitions/findByCompetitionId?competitionId=${competitionId}`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                const competitionName = data.name;
+                const capitalizedName = competitionName.replace(/(^\w{1})|(\s+\w{1})/g, letter => letter.toUpperCase());
+                document.getElementById('competition-name').textContent = capitalizedName.replace('-', ' ');
+            })
+            .catch(error => {
+                console.error(error);
+                document.getElementById('competition-name').textContent = 'Error fetching competition name';
+            });
+    }
+
+    async function fetchGamesEvent(game_id) {
+        console.log('Fetching game events...');
+
+        const url = `http://localhost:3001/game-events/eventsId/${game_id}`;
+
+        try {
+            const response = await fetch(url);
+            console.log('Response received:', response);
+            const gameEvents = await response.json();
+
+            const gameEventContainer = document.getElementById('GameEventContainer');
+            gameEventContainer.innerHTML = '';
+
+            const listContainer = document.createElement('ul');
+            listContainer.classList.add('list-group');
+            gameEventContainer.appendChild(listContainer);
+
+            for (const gameEvent of gameEvents) {
+                const eventTypeEmoji = getEventTypeEmoji(gameEvent.type);
+                const playerName = await fetchPlayerName(gameEvent.player_id);
+                const playerInName = gameEvent.player_in_id ? await fetchPlayerName(gameEvent.player_in_id) : null;
+                const playerAssistName = gameEvent.player_assist_id ? await fetchPlayerName(gameEvent.player_assist_id) : null;
+
+                const listItem = document.createElement('li');
+                listItem.classList.add('list-group-item');
+
+                listItem.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>${eventTypeEmoji} <strong>${gameEvent.type}</strong></span>
+                    <span class="badge bg-primary rounded-pill">${gameEvent.minute}'</span>
+                </div>
+                <div class="mt-2">
+                    <p class="mb-1"><strong>Player:</strong> ${playerName ? `<a href="/player?id=${gameEvent.player_id}" target="_blank">${playerName}</a>` : 'N/A'}</p>
+                    <p class="mb-1"><strong>Description:</strong> ${gameEvent.description}</p>
+                    ${playerInName ? `<p class="mb-1"><strong>Player In:</strong> <a href="/player?id=${gameEvent.player_in_id}" target="_blank">${playerInName}</a></p>` : ''}
+                    ${playerAssistName ? `<p class="mb-1"><strong>Player Assist:</strong> <a href="/player?id=${gameEvent.player_assist_id}" target="_blank">${playerAssistName}</a></p>` : ''}
+                </div>
+            `;
+
+                listContainer.appendChild(listItem);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function getEventTypeEmoji(eventType) {
+        switch (eventType) {
+            case 'Goals':
+                return '⚽️ ';
+            case 'Substitutions':
+                return '🔄 ';
+            case 'Cards':
+                return '🟥🟨 ';
+            default:
+                return '📝 ';
+        }
+    }
+
+    function fetchPlayerName(playerId) {
+        if (!playerId) return Promise.resolve('');
+        const url = `http://localhost:8082/player/findById?id=${playerId}`;
+
+        return fetch(url)
+            .then(response => response.json())
+            .then(data => data.name || 'Unknown Player')
+            .catch(error => {
+                console.error(error);
+                return 'Error fetching player name';
+            });
+    }
+
+
+    fetchGameData();
+
+    function loadPlayerLineup(match_id, club_id, clubType) {
+        fetch(`http://localhost:3001/game-lineup/${match_id}/${club_id}`)
+            .then(response => response.json())
+            .then(data => {
+                const positions = {
+                    'Goalkeeper': `${clubType}-goalkeepers`,
+                    'Defender': `${clubType}-defenders`,
+                    'Midfielder': `${clubType}-midfielders`,
+                    'Attacker': `${clubType}-attackers`,
+                    'Centre-Forward': `${clubType}-attackers`,
+                    'Central Midfield': `${clubType}-midfielders`,
+                    'Defensive Midfield': `${clubType}-midfielders`,
+                    'Right-Back': `${clubType}-defenders`,
+                    'Left-Back': `${clubType}-defenders`,
+                    'Centre-Back': `${clubType}-defenders`,
+                    'Attacking Midfield': `${clubType}-midfielders`,
+                    'Left Winger': `${clubType}-attackers`,
+                    'Right Winger': `${clubType}-attackers`
+                };
+
+                data.forEach(player => {
+                    const playerElement = document.createElement('div');
+                    playerElement.classList.add('player');
+                    if (player.team_captain) {
+                        playerElement.classList.add('captain');
+                    }
+                    playerElement.innerHTML = `
+                            <a class="player-name" href="http://localhost:3000/player?id=${player.player_id}">${player.player_name}</a>
+                            <span class="player-number">#${player.number}</span>
+                        `;
+
+                    const positionContainer = document.getElementById(positions[player.position]);
+                    if (positionContainer) {
+                        positionContainer.appendChild(playerElement);
+                    }
+                });
+            })
+            .catch(error => console.error('Error fetching player data:', error));
+    }
+
+
+
+
+</script>
+
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= player.name + " - Soccer Bear" %></title>
+    <link rel="icon" type="image/logo.png" href="/images/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel='stylesheet' href="/stylesheets/style.css">
+    <link rel='stylesheet' href="/stylesheets/player.css">
+
+    <!--    LIBRERIA CHART-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.2.0"></script>
+</head>
+
+<body>
+<div id="navbar">
+    <% include navbar %>
+</div>
+
+<!-- Header -->
+<header class="jumbotron container-fluid p-4 mt-2">
+    <h1 class="text-center"><%= player.name %></h1>
+</header>
+
+
+<div class="jumbotron container container-fluid mt-4">
+    <!-- Player Card -->
+    <div class="card border-0">
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <img class="mx-auto d-block img-fluid rounded img-shadow mb-4"
+                         src="<%= player.image_url %>"
+                         alt="Player Image">
+                </div>
+                <div class="col-md-8">
+                    <h3 class="card-title  mb-3">&#128100; Personal information</h3>
+                    <table class="table striped-bg">
+                        <tbody>
+                        <tr>
+                            <td class="mb-3 border-0">
+                                <label>🏃‍♂️ Age:</label>
+                            </td>
+                            <td class="border-0">
+                                <% if (player.date_of_birth && new Date(player.date_of_birth).getTime() > 0) { %>
+                                    <%= calculateAge(player.date_of_birth) %> years old
+                                <% } else { %>
+                                    N/A
+                                <% } %>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="mb-3 border-0">
+                                <label>👶 City of Birth:</label>
+                            </td>
+                            <td class="border-0">
+                                <%= player.city_of_birth + ", " + player.country_of_birth %>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="mb-3 border-0 rounded">
+                                <label>🌏 Country of Citizenship:</label>
+                            </td>
+                            <td class="border-0">
+                                <%= player.country_of_citizenship %>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="mb-3 border-0">
+                                <label>🗓️ Date of Birth:</label>
+                            </td>
+                            <td class="border-0">
+                                <% if (player.date_of_birth && new Date(player.date_of_birth).getTime() > 0) { %>
+                                    <%= new Date(player.date_of_birth).toLocaleDateString('en-US', {
+                                        day: 'numeric',
+                                        month: 'long',
+                                        year: 'numeric'
+                                    }) %>
+                                <% } else { %>
+                                    N/A
+                                <% } %>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="mb-3 border-0">
+                                <label>📏 Height:</label>
+                            </td>
+                            <td class="border-0">
+                                <%= player.height_in_cm ? player.height_in_cm + " cm" : 'N/A' %>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+                <!--                soccer career-->
+            <div class="row">
+                <h3 class="card-title mt-4 mb-3">⚽ Soccer Career</h3>
+                <div class="d-flex w-100">
+                    <table class="table striped-bg table-responsive">
+                        <tbody>
+                        <tr>
+                            <td class="mb-3 border-0">
+                                <label>🏟️ Club:</label>
+                            </td>
+                            <td class="border-0">
+                                <%= player.current_club_name ? player.current_club_name : 'N/A' %>
+                            </td>
+                        </tr>
+                        <td class="mb-3 border-0">
+                            <label>📅 Last Season:</label>
+                        </td>
+                        <td class="border-0">
+                            <%= player.last_season ? player.last_season : 'N/A' %>
+                        </td>
+                        <tr>
+                            <td class="mb-3 border-0 col-1">
+                                <label>🥅 Position:</label>
+                            </td>
+                            <td class="border-0 col-1">
+                                <%= player.position ? player.position : 'N/A' %>
+                            </td>
+                        <tr>
+                            <td class="mb-3 border-0">
+                                <label>👟 Foot:</label>
+                            </td>
+                            <td class="border-0">
+                                <%= player.foot ? player.foot : 'N/A' %>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <a class="" href="<%= "/club/" + player.current_club_id %>">
+                        <img alt="current club logo" class="mx-auto d-block img-fluid club-logo"
+                             src="<%= "https://tmssl.akamaized.net/images/wappen/head/" + player.current_club_id + ".png" %>">
+                    </a>
+                </div>
+            </div>
+
+            <!--                market details-->
+            <div class="row">
+                <h3 class="card-title mt-4  mb-3">💼 Market Details</h3>
+                <table class="table  striped-bg table-responsive">
+                    <tbody>
+                    <tr>
+                        <td class="mb-3 border-0  col-1">
+                            <label>💵 Market Value:</label>
+                        </td>
+                        <td class="border-0  col-1">
+                            <%= player.market_value_in_eur ? player.market_value_in_eur.toLocaleString() + '€' : 'N/A' %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mb-3 border-0">
+                            <label>📈 Highest Market Value:</label>
+                        </td>
+                        <td class="border-0">
+                            <%= player.highest_market_value_in_eur ? player.highest_market_value_in_eur.toLocaleString() + '€' : 'N/A' %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="mb-3 border-0">
+                            <label>⌛ Contract Expiration Date:</label>
+                        </td>
+                        <td class="border-0">
+                            <% if (player.contract_expiration_date && new Date(player.contract_expiration_date).getTime() > 0) { %>
+                                <%= new Date(player.contract_expiration_date).toLocaleDateString('en-US', {
+                                    day: 'numeric',
+                                    month: 'long',
+                                    year: 'numeric'
+                                }) %>
+                            <% } else { %>
+                                N/A
+                            <% } %>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row">
+
+                <!--                CANVAS market value over time-->
+                <div class="container mt-4 mb-3" style="display: grid; place-items: center;">
+                    <canvas id="valuationChart"></canvas>
+                </div>
+            </div>
+
+            <!--            appearances-->
+            <div class="row">
+                <h4 class="card-title mt-4  mb-3">🏃‍♂️ Appearances</h4>
+                <div class="row" id="AppearanceContainer">
+                    <!-- Le card saranno generate dinamicamente qui -->
+                </div>
+                <button class="loadMoreButton" id="loadMoreButtonEvent">Load More</button>
+                <br>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="footer">
+    <% include footer %>
+</div>
+
+<script>
+    const value = '<%= player_id %>';
+    const valuationData = <%- JSON.stringify(valuationData) %>;
+</script>
+<script src="/javascripts/players_script.js"></script>
+</body>
+</html>
